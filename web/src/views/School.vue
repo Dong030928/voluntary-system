@@ -55,6 +55,7 @@
                 @click="getSchoolDetail(scope)"
                 >{{ scope.row.schoolName }}</a
               >
+              
             </el-tooltip>
           </template>
         </el-table-column>
