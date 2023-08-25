@@ -22,7 +22,9 @@ public class SchoolServiceImpl implements SchoolService{
      public PageBean list(String schoolName,String argement,String handleType,String address,String city,Integer page,Integer pageSize) {
          // System.out.println(schoolMapper.list().toString());// schoolMapper.list().toString();
          log.info("到达service层！");
-
+         schoolMapper.list(schoolName,argement,handleType,address,city);
+         log.info("第一次查询！");
+        //if(1==1)return null;
          PageHelper.startPage(page,pageSize);
          List<school> schools= schoolMapper.list(schoolName,argement,handleType,address,city);
 schools.forEach((item)->{

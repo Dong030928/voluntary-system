@@ -9,7 +9,7 @@ import java.util.List;
 @Mapper
 public interface SchoolMapper {
 
-@Select("select * from nemt.school")
+//@Select("select * from nemt.school")
 //List<school> list();
 List<school> list(String schoolName,String argement,String handleType,String address,String city);
 
