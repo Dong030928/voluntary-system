@@ -2,7 +2,8 @@ import service from '../service.js';
 
 export function getSchoolList(data) {
     return service({
-        url: `/school/school/list`,
+        //   url: `/school/school/list`,
+        url: 'http://localhost:8080/school/school/list',
         method: 'get',
         params: data
     })
