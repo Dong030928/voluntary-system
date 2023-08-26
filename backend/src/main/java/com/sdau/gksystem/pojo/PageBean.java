@@ -9,8 +9,8 @@ import java.util.List;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class PageBean {
+public class  PageBean<T> {
    private long total;
-   private List<school> records;
+   private List<T> records;
 
 }

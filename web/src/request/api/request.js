@@ -16,7 +16,7 @@ export function getSchoolDetail(schoolId) {
 }
 export function getMajorList(data){
     return service({
-        url:`major/major/list`,
+        url:"http://localhost:8080/"+`major/major/list`,
         method:'get',
         params:data
     })
