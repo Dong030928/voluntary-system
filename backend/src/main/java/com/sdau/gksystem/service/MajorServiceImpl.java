@@ -22,22 +22,26 @@ public class MajorServiceImpl implements MajorService{
 
       //  System.out.println(majorName+' '+argement+' '+"category");
 
-        majorMapper.list(majorName,argement,"category",typee,code);
+        //majorMapper.list(majorName,argement,"category",typee,code);
 
         PageHelper.startPage(pageNum,pageSize);
         List<major> majors= majorMapper.list(majorName,argement,category,typee,code);
-        majors.forEach((item)->{
-//            item.setArgement(item.getSchoolLevel());
-//            item.setHandleType(item.getSchoolType());
+      //  System.out.println(majors);
 
-        });
 
 
         Page<major> myPage= (Page<major>) majors;
+
         PageBean pageBean=new PageBean(myPage.getTotal(),myPage.getResult());
 
-        // System.out.println(pageBean.toString());
+        // System.out.println(pageBean);
         return pageBean;
 
+    }
+
+    @Override
+    public major getDateById(Long id) {
+
+        return majorMapper.getDateById(id);
     }
 }

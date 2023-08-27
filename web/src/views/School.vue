@@ -192,6 +192,7 @@ function getSchoolDetail(scope) {
   router.push({
     path: `/schooldata/index/${tableData.schoolList[scope.$index].id}`,
   });
+  
 }
 function resetForm() {
   form.schoolName = "";

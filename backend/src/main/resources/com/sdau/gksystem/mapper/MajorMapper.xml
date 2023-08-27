@@ -3,7 +3,7 @@
 <mapper namespace="com.sdau.gksystem.mapper.MajorMapper">
 
     <select id="list" resultType="com.sdau.gksystem.pojo.major">
-        select major_name ,major_level argement,major_category category,major_number code from major
+        select id,major_name ,major_level argement,major_category category,major_number code from nemt.major
         <where>
         <if test="majorName!=null and majorName!=''">
             major_name like concat('%',#{majorName},'%')
@@ -27,6 +27,7 @@
 
 
     </select>
+
 
 
 </mapper>

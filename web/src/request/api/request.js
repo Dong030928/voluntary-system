@@ -1,29 +1,31 @@
 import service from '../service.js';
 
+//张闯的后台端口
+let requestLine='http://localhost:8080';
 export function getSchoolList(data) {
     return service({
         //   url: `/school/school/list`,
-        url: 'http://localhost:8080/school/school/list',
+        url: requestLine+'/school/school/list',
         method: 'get',
         params: data
     })
 }
 export function getSchoolDetail(schoolId) {
     return service({
-        url: `/school/school/`+schoolId,
+        url: requestLine+`/school/school/`+schoolId,
         method: 'get',
     })
 }
 export function getMajorList(data){
     return service({
-        url:"http://localhost:8080/"+`major/major/list`,
+        url:requestLine+`/major/major/list`,
         method:'get',
         params:data
     })
 }
 export function getMajorDetail(schoolId) {
     return service({
-        url: `/major/major/`+schoolId,
+        url: requestLine+`/major/major/`+schoolId,
         method: 'get',
     })
 }

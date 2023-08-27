@@ -13,5 +13,6 @@ public interface SchoolMapper {
 //List<school> list();
 List<school> list(String schoolName,String argement,String handleType,String address,String city);
 
-
+@Select("select * from nemt.school where id = #{id}")
+    school getDateById(Long id);
 }

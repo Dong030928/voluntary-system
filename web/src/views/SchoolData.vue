@@ -41,7 +41,7 @@
         <i class="fa fa-map-marker"></i>
         <span>详细介绍：</span>
         <div>
-          {{schoolDetailData.schoolDetail }}
+<!--          {{schoolDetailData.schoolDetail }}-->
           {{schoolDetailData.schoolDetail.schoolIntroduction }}
         </div>
       </div>

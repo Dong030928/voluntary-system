@@ -7,7 +7,7 @@
 
     <select id="list" resultType="com.sdau.gksystem.pojo.school">
 
-            select * from nemt.school
+            select id, school_name, school_type handleType, school_address, school_url, school_phone, school_level argement, school_introduction from nemt.school
                  <where>
                      <if test="schoolName!=null and schoolName!=''">
                           school_name like concat('%',#{schoolName},'%')
