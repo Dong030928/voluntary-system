@@ -1,4 +1,4 @@
-package com.sdau.demos.commmon;
+package com.sdau.demos.common;
 
 import com.baomidou.mybatisplus.core.handlers.MetaObjectHandler;
 import lombok.extern.slf4j.Slf4j;

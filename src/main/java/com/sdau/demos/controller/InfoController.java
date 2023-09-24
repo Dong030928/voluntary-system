@@ -1,7 +1,7 @@
 package com.sdau.demos.controller;
 
 
-import com.sdau.demos.commmon.Result;
+import com.sdau.demos.common.Result;
 import com.sdau.demos.service.InfoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;

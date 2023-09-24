@@ -1,17 +1,13 @@
 package com.sdau.demos.filter;
 
 import com.alibaba.fastjson.JSON;
-import com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor;
-import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerInterceptor;
-import com.sdau.demos.commmon.BaseContext;
-import com.sdau.demos.commmon.R;
+import com.sdau.demos.common.BaseContext;
+import com.sdau.demos.common.R;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.context.annotation.Bean;
 import org.springframework.util.AntPathMatcher;
 
 
 import javax.servlet.*;
-import javax.servlet.annotation.WebFilter;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;

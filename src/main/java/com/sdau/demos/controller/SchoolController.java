@@ -1,9 +1,10 @@
-package com.sdau.gksystem.controller;
+package com.sdau.demos.controller;
 
-import com.sdau.gksystem.common.R;
-import com.sdau.gksystem.pojo.PageBean;
-import com.sdau.gksystem.pojo.school;
-import com.sdau.gksystem.service.SchoolService;
+import com.sdau.demos.common.R;
+import com.sdau.demos.pojo.PageBean;
+import com.sdau.demos.pojo.School;
+import com.sdau.demos.service.SchoolService;
+
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,10 +20,12 @@ import java.util.List;
 public class SchoolController {
     @Autowired
     SchoolService schoolService;
+
+
 @GetMapping("/list")
-    public R<List<school>> list(String schoolName,String argement,String handleType,String address,String city,Integer pageNum ,Integer pageSize){
+    public R<List<School>> list(String schoolName, String argement, String handleType, String address, String city, Integer pageNum , Integer pageSize){
     System.out.println("触发！");
-  //  System.out.println( R.success(schoolService.list(),schoolService.list().size()).toString());
+
     PageBean pageBean = schoolService.list(schoolName,argement,handleType,address,city,pageNum,pageSize);
 
     return R.success(pageBean.getRecords(),pageBean.getTotal());
@@ -30,7 +33,7 @@ public class SchoolController {
     }
 
     @GetMapping("/index/{id}")
-    public R<school> getDateById(@PathVariable Long id){
+    public R<School> getDateById(@PathVariable Long id){
 
       return R.success(schoolService.getDateById(id),1);
 

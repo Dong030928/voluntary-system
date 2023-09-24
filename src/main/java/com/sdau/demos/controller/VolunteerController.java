@@ -1,28 +1,22 @@
 package com.sdau.demos.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-//import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
-import com.sdau.demos.commmon.R;
-import com.sdau.demos.dto.VolunteerDto;
+import com.sdau.demos.common.R;
 import com.sdau.demos.mapper.VolunteerMapper;
 import com.sdau.demos.pojo.Volunteer;
 import com.sdau.demos.service.VolunteerService;
-import com.sdau.gksystem.pojo.PageBean;
+import com.sdau.demos.pojo.PageBean;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestBody;
+
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.security.SecureRandom;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
+
 import java.util.List;
-import java.util.function.Consumer;
 
 @RestController
 @Slf4j

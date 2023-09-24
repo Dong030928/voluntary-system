@@ -1,4 +1,4 @@
-package com.sdau.demos.commmon;
+package com.sdau.demos.common;
 
 /**
  * 自定义业务类异常

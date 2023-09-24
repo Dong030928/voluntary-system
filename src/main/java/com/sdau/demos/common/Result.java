@@ -1,4 +1,4 @@
-package com.sdau.demos.commmon;
+package com.sdau.demos.common;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

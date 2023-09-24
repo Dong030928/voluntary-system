@@ -1,4 +1,4 @@
-package com.sdau.gksystem.pojo;
+package com.sdau.demos.pojo;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

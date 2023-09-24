@@ -1,4 +1,4 @@
-package com.sdau.demos.commmon;
+package com.sdau.demos.common;
 
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;

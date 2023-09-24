@@ -1,19 +1,27 @@
 package com.sdau.demos.pojo;
 
-import lombok.AllArgsConstructor;
+import com.baomidou.mybatisplus.annotation.TableField;
 import lombok.Data;
-import lombok.NoArgsConstructor;
 
 @Data
-@AllArgsConstructor
-@NoArgsConstructor
 public class School {
+
     private Integer id;
+
     private String schoolName;
-    private String schoolType;
+    @TableField("school_type")
+    private String handleType;
+
     private String schoolAddress;
-    private String schoolUrl;
+    @TableField("school_level")
+    private String argement;
+
     private String schoolPhone;
-    private String schoolLevel;
+
+    private String schoolUrl;
+
     private String schoolIntroduction;
+    @TableField(exist = false)
+    private String schoolImgURL;
+
 }

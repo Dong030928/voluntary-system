@@ -1,10 +1,10 @@
-package com.sdau.gksystem.controller;
+package com.sdau.demos.controller;
 
-import com.sdau.gksystem.common.R;
-import com.sdau.gksystem.pojo.PageBean;
-import com.sdau.gksystem.pojo.major;
-import com.sdau.gksystem.pojo.school;
-import com.sdau.gksystem.service.MajorService;
+import com.sdau.demos.pojo.Major;
+import com.sdau.demos.service.MajorService;
+import com.sdau.demos.common.R;
+import com.sdau.demos.pojo.PageBean;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -19,18 +19,23 @@ public class MajorController {
 
     @Autowired
     MajorService majorService;
+
     @GetMapping("/list")
-    public R<List<major>> list(String majorName,String argement,String category,String typee,String code,Integer pageNum,Integer pageSize){
+    public R<List<Major>> list(String majorName, String argement, String category, String typee, String code, Integer pageNum, Integer pageSize){
 
 
         PageBean pageBean = majorService.list(majorName,argement,category,typee,code,pageNum,pageSize);
+
+
 
         return R.success(pageBean.getRecords(),pageBean.getTotal());
 
     };
     @GetMapping("/{id}")
-    public R<major> getDateById(@PathVariable Long id){
+    public R<Major> getDateById(@PathVariable Long id){
+
         System.out.println(R.success(majorService.getDateById(id),1));
+
         return R.success(majorService.getDateById(id),1);
     }
 

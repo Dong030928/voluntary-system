@@ -1,7 +1,7 @@
 package com.sdau.demos.config;
 
 
-import com.sdau.demos.commmon.JacksonObjectMapper;
+import com.sdau.demos.common.JacksonObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.converter.HttpMessageConverter;

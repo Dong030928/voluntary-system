@@ -1,17 +1,26 @@
 package com.sdau.demos.pojo;
 
-import lombok.AllArgsConstructor;
+
+import com.baomidou.mybatisplus.annotation.TableField;
 import lombok.Data;
-import lombok.NoArgsConstructor;
 
 @Data
-@NoArgsConstructor
-@AllArgsConstructor
 public class Major {
+
     private Integer id;
+
     private String majorName;
-    private String majorLevel;
-    private String majorCategory;
-    private String majorNumber;
+
+    @TableField("major_level")
+    private String argement;
+
+    @TableField("major_category")
+    private String category;
+
     private String majorIntroduction;
+
+    @TableField("major_number")
+    private String code;
+
+
 }
