@@ -1,0 +1,1 @@
+import{_ as o,a as t,b as n,o as c,r}from"./index.5e7fb238.js";const s={},a={class:"container-wrap"};function _(p,d){const e=r("el-empty");return c(),t("div",a,[n(e,{description:"\u6682\u65E0\u8BE5\u4FE1\u606F"})])}const l=o(s,[["render",_]]);export{l as default};

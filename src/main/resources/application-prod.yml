@@ -1,0 +1,8 @@
+ruanshe:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    host: 106.54.234.147
+    port: 3306
+    database: nemt
+    username: nemt
+    password: F5ic6XBCinDMbRAE

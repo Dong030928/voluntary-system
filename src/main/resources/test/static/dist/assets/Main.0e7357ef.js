@@ -1,0 +1,1 @@
+/* empty css                                                             */import{c as o,o as r,r as t}from"./index.5e7fb238.js";const p={__name:"Main",setup(n){return(c,_)=>{const e=t("router-view");return r(),o(e)}}};export{p as default};
