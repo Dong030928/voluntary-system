@@ -34,6 +34,7 @@ public class LoginCheckFilter implements Filter {
         HttpServletResponse response = (HttpServletResponse) servletResponse;
         //1、获取本次请求的URI
         String requestURI = request.getRequestURI();  //   /backend/index.html
+       // System.out.println("我到这里了");
 
         //定义不需要处理的请求路径
         String[] urls = new String[]{"/employee/login", "/employee/logout", "/backend/**", "/front/**"
