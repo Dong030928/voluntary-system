@@ -1,8 +1,14 @@
 package com.sdau.demos.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.sdau.demos.common.R;
+import com.sdau.demos.pojo.PageBean;
 import com.sdau.demos.pojo.Volunteer;
+
+import java.util.List;
 
 public interface VolunteerService extends IService<Volunteer>{
 
+   public Integer getAvgRank(Integer mark);
+   PageBean listByRank(Integer mark, String schoolName, String majorName, List<String> subjects, int pageNum, int pageSize);
 }

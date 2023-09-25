@@ -10,10 +10,7 @@ import com.sdau.demos.service.VolunteerService;
 import com.sdau.demos.pojo.PageBean;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 
 import java.util.List;
@@ -25,8 +22,8 @@ public class VolunteerController {
 
     @Autowired
     private VolunteerService volunteerService;
-    @Autowired
-    private VolunteerMapper volunteerMapper;
+//    @Autowired
+//    private VolunteerMapper volunteerMapper;
 
     /**
      * mark:
@@ -37,7 +34,8 @@ public class VolunteerController {
      * majorName:
      * schoolName:
      */
-    @GetMapping("/volunteer/list")
+    /*
+   // @GetMapping("/volunteer/list")
     public R<List<Volunteer>> getRecommend(Integer mark, Integer rank,
                                            String schoolName, String majorName, String[] subjects,
                                            int pageNum,
@@ -121,28 +119,34 @@ public class VolunteerController {
         PageHelper.startPage(pageNum, pageSize);
 
         List<Volunteer> list = volunteerMapper.selectList(volunteerLambdaQueryWrapper);
-        //volunteerService.page(volunteerPage, volunteerLambdaQueryWrapper);
+
         System.out.println(list);
         Page<Volunteer> myPage = (Page<Volunteer>) list;
 
         PageBean pageBean = new PageBean(myPage.getTotal(), myPage.getResult());
 
-//        list = list.subList(0, 10);
-        //list = volunteerPage.getRecords();
-
         return R.success(pageBean.getRecords(), pageBean.getTotal(), rank);
-        //return R.error("错误");
     }
+*/
 
-    /*    *//**
+
+    /**
      * 位次法
      * @param mark 分数
-     * @param rank 排名
+     *
      *
      * @return
-     *//*                                                        //一段线
-    public static int getPosition(Integer mark, Integer rank, Integer borderline){
+     */
+    @GetMapping("/volunteer/list")                                             //一段线
+    public  R<List<Volunteer>> listByRank(Integer mark,
+                                 String schoolName, String majorName,@RequestParam(required = false) List<String> subjects,
+                                 Integer pageNum, Integer pageSize) {
+log.info("List数组 = {}",subjects);
 
-        return  mark - 437 + borderline;
-    }*/
+        PageBean pageBean =   volunteerService.listByRank(mark,schoolName,majorName,subjects,pageNum,pageSize);
+
+
+
+        return R.success(pageBean.getRecords(), pageBean.getTotal(),volunteerService.getAvgRank(mark));
+    }
 }

@@ -1,12 +1,103 @@
 package com.sdau.demos.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.github.pagehelper.Page;
+import com.github.pagehelper.PageHelper;
 import com.sdau.demos.mapper.VolunteerMapper;
+import com.sdau.demos.pojo.PageBean;
 import com.sdau.demos.pojo.Volunteer;
 import com.sdau.demos.service.VolunteerService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class VolunteerServiceImpl extends ServiceImpl<VolunteerMapper, Volunteer> implements VolunteerService {
 
+    @Autowired
+    VolunteerMapper volunteerMapper;
+
+
+    public Integer getAvgRank(Integer mark) {
+
+        if (mark==null)return null;
+
+        Integer rank = 0;
+        int score = 0;     // 线差法算出今年分数对应 22年 的分数（中低分段用）
+
+
+            score = mark - 437 + 443;
+
+            LambdaQueryWrapper<Volunteer> lqw = new LambdaQueryWrapper<>();
+            lqw.eq(Volunteer::getYear, "2022")
+                    .eq(Volunteer::getVolunteerScore, score)
+                    .select(Volunteer::getAdmissionRank);
+
+            List<Volunteer> lists = volunteerMapper.selectList(lqw);
+
+
+            rank = 0;
+            for (Volunteer volunteer : lists) {     // 求平均排名
+                rank += Integer.parseInt(volunteer.getAdmissionRank());
+            }
+
+            if(lists.size() != 0) {
+                rank /= lists.size();
+            }
+            System.out.println("平均排名是:"+rank);
+
+        return rank;
+    }
+
+    @Override
+    public PageBean listByRank(Integer mark, String schoolName, String majorName, List<String> subjects, int pageNum, int pageSize) {
+
+        Integer rank =null;
+        if (mark!=null)
+            rank = getAvgRank(mark);
+        else rank=-1;
+
+        LambdaQueryWrapper<Volunteer> wrapper = new LambdaQueryWrapper<>();
+
+
+
+    //筛选选课
+        if (subjects != null) {
+            while(subjects.size()<3)
+                subjects.add(null);
+
+            wrapper.and(
+                    (qr -> qr.like(subjects.get(0) != null && !subjects.get(0).equals(""), Volunteer::getVolunteerSubject, subjects.get(0))
+                            .or().like(subjects.size()>=2 &&subjects.get(1) != null && !subjects.get(1).equals(""), Volunteer::getVolunteerSubject, subjects.get(1))
+                            .or().like(subjects.size()>=3 &&subjects.get(2) != null && !subjects.get(2).equals(""), Volunteer::getVolunteerSubject, subjects.get(2))
+                            .or().like(Volunteer::getVolunteerSubject, "不限")
+                    )
+            );
+        }
+        //帅选其他条件
+        wrapper.like(schoolName != null,
+                        Volunteer::getSchoolName,
+                        schoolName)
+                .like(majorName != null, Volunteer::getMajorName, majorName)
+                .orderByDesc(Volunteer::getVolunteerScore)
+                .eq(Volunteer::getYear, "2022")
+                .between(rank != -1,
+                        Volunteer::getAdmissionRank,
+                        rank-2000,rank+2000);
+
+
+        PageHelper.startPage(pageNum, pageSize);
+
+        List<Volunteer> list = volunteerMapper.selectList(wrapper);
+
+        Page<Volunteer> myPage = (Page<Volunteer>) list;
+
+        PageBean pageBean = new PageBean(myPage.getTotal(), myPage.getResult());
+
+
+
+        return pageBean;
+    }
 }

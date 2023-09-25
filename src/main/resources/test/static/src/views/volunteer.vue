@@ -213,6 +213,8 @@ const form = reactive({
   mark: "", //分数
   rank: "", //排名
   subjects: [], //选科
+  // {}
+  // 
 });
 delete form.dialogTableVisible;
 delete form.state;
