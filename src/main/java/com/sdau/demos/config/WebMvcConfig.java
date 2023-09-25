@@ -24,7 +24,6 @@ public class WebMvcConfig extends WebMvcConfigurationSupport {
     protected void addResourceHandlers(ResourceHandlerRegistry registry) {
         log.info("配置成功");
         registry.addResourceHandler("/**").addResourceLocations("classpath:/**");
-        //registry.addResourceHandler("/front/**").addResourceLocations("classpath:/front/");
     }
 
 

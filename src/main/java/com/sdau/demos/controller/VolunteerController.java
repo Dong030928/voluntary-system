@@ -22,130 +22,13 @@ public class VolunteerController {
 
     @Autowired
     private VolunteerService volunteerService;
-//    @Autowired
-//    private VolunteerMapper volunteerMapper;
 
-    /**
-     * mark:
-     * subjects: 化学
-     * subjects: 物理
-     * subjects: 历史
-     * rank:
-     * majorName:
-     * schoolName:
-     */
-    /*
-   // @GetMapping("/volunteer/list")
-    public R<List<Volunteer>> getRecommend(Integer mark, Integer rank,
-                                           String schoolName, String majorName, String[] subjects,
-                                           int pageNum,
-                                           int pageSize) {
-        int score = 0;     // 线差法算出今年分数对应 22年 的分数（中低分段用）
-
-        // 传分没传位次，推断预估位次
-        if (mark != null && rank == null) {
-            score = mark - 437 + 443;
-
-            LambdaQueryWrapper<Volunteer> lqw = new LambdaQueryWrapper<>();
-            lqw.eq(Volunteer::getYear, "2022")
-                    .eq(Volunteer::getVolunteerScore, score)
-                    .select(Volunteer::getAdmissionRank);
-
-            List<Volunteer> lists = volunteerMapper.selectList(lqw);
-            System.out.println("List<Volunteer> lists = volunteerMapper.selectList(lqw);开始");
-            System.out.println(lists);
-            System.out.println("List<Volunteer> lists = volunteerMapper.selectList(lqw);完毕");
-
-            rank = 0;
-            for (Volunteer volunteer : lists) {     // 求平均排名
-                rank += Integer.parseInt(volunteer.getAdmissionRank());
-            }
-
-            if(lists.size() != 0) {
-                rank /= lists.size();
-            }
-            System.out.println("平均排名是:"+rank);
-        }
-
-        LambdaQueryWrapper<Volunteer> volunteerLambdaQueryWrapper = new LambdaQueryWrapper<>();
-        if (subjects != null) {
-            volunteerLambdaQueryWrapper.and(
-                    (qr -> qr.like(subjects[0] != null, Volunteer::getVolunteerSubject, subjects[0])
-                            .or().like(subjects[1] != null, Volunteer::getVolunteerSubject, subjects[1])
-                            .or().like(subjects[2] != null, Volunteer::getVolunteerSubject, subjects[2])
-                            .or().like(Volunteer::getVolunteerSubject, "不限")
-                    )
-            );
-        }
-
-        volunteerLambdaQueryWrapper.like(schoolName != null, Volunteer::getSchoolName, schoolName)
-                .like(majorName != null, Volunteer::getMajorName, majorName)
-                .orderByDesc(Volunteer::getVolunteerScore)
-                .eq(Volunteer::getYear, "2022");
-
-        double multi = Math.random() * 0.02 + 0.02;
-       //  multi = 1;
-        if (mark != null) {
-            if (score >= 630) {
-                volunteerLambdaQueryWrapper.le(Volunteer::getVolunteerScore, score + 100* multi);
-                volunteerLambdaQueryWrapper.ge(Volunteer::getVolunteerScore, score - 100* multi);
-            } else if (score > 600) {
-                volunteerLambdaQueryWrapper.le(Volunteer::getVolunteerScore, score + 20 * multi);
-                volunteerLambdaQueryWrapper.ge(Volunteer::getVolunteerScore, score - 10 * multi);
-            } else if (score > 580) {
-                volunteerLambdaQueryWrapper.le(Volunteer::getVolunteerScore, score + 20*multi);
-                volunteerLambdaQueryWrapper.ge(Volunteer::getVolunteerScore, score - 10*multi);
-            } else if (score > 550) {
-                volunteerLambdaQueryWrapper.le(Volunteer::getVolunteerScore, score + 10*multi);
-                volunteerLambdaQueryWrapper.ge(Volunteer::getVolunteerScore, score - 10*multi);
-            } else if (score > 530) {
-                volunteerLambdaQueryWrapper.le(Volunteer::getVolunteerScore, score + 8*multi);
-                volunteerLambdaQueryWrapper.ge(Volunteer::getVolunteerScore, score - 10*multi);
-            } else if (score > 500) {
-                volunteerLambdaQueryWrapper.le(Volunteer::getVolunteerScore, score + 6*multi);
-                volunteerLambdaQueryWrapper.ge(Volunteer::getVolunteerScore, score - 8*multi);
-            } else if (score > 480) {
-                volunteerLambdaQueryWrapper.le(Volunteer::getVolunteerScore, score + 8*multi);
-                volunteerLambdaQueryWrapper.ge(Volunteer::getVolunteerScore, score - 8*multi);
-            } else if (score > 460) {
-                volunteerLambdaQueryWrapper.le(Volunteer::getVolunteerScore, score + 10*multi);
-                volunteerLambdaQueryWrapper.ge(Volunteer::getVolunteerScore, score - 10*multi);
-            } else {
-                volunteerLambdaQueryWrapper.le(Volunteer::getVolunteerScore, score + 10*multi);
-                volunteerLambdaQueryWrapper.ge(Volunteer::getVolunteerScore, score - 10*multi);
-            }
-        }
-
-        PageHelper.startPage(pageNum, pageSize);
-
-        List<Volunteer> list = volunteerMapper.selectList(volunteerLambdaQueryWrapper);
-
-        System.out.println(list);
-        Page<Volunteer> myPage = (Page<Volunteer>) list;
-
-        PageBean pageBean = new PageBean(myPage.getTotal(), myPage.getResult());
-
-        return R.success(pageBean.getRecords(), pageBean.getTotal(), rank);
-    }
-*/
-
-
-    /**
-     * 位次法
-     * @param mark 分数
-     *
-     *
-     * @return
-     */
-    @GetMapping("/volunteer/list")                                             //一段线
+    @GetMapping("/volunteer/list")
     public  R<List<Volunteer>> listByRank(Integer mark,
-                                 String schoolName, String majorName,@RequestParam(required = false) List<String> subjects,
+                                 String schoolName, String majorName, @RequestParam(required = false) List<String> subjects,
                                  Integer pageNum, Integer pageSize) {
-log.info("List数组 = {}",subjects);
 
         PageBean pageBean =   volunteerService.listByRank(mark,schoolName,majorName,subjects,pageNum,pageSize);
-
-
 
         return R.success(pageBean.getRecords(), pageBean.getTotal(),volunteerService.getAvgRank(mark));
     }
