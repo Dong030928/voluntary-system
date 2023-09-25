@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.sdau.gksystem.mapper.SchoolMapper">
+
+    <select id="list" resultType="com.sdau.gksystem.pojo.school">
+
+            select id, school_name, school_type handleType, school_address, school_url, school_phone, school_level argement, school_introduction from nemt.school
+                 <where>
+                     <if test="schoolName!=null and schoolName!=''">
+                          school_name like concat('%',#{schoolName},'%')
+                     </if>
+
+
+                     <if test="argement!=null and argement!=''">
+                         and school_level = #{argement}
+                     </if>
+
+
+                     <if test="handleType!=null  and handleType!=''">
+                       and school_Type like concat('%',#{handleType},'%')
+                     </if>
+
+
+<!--                     <if test="address!=null and address!=''">-->
+<!--                       and school_address =#{address}-->
+<!--                     </if>-->
+
+                     <if test="city!=null and city!=''">
+                       and  school_address like concat('%',#{city},'%')
+                     </if>
+                 </where>
+
+
+
+    </select>
+
+
+
+</mapper>
