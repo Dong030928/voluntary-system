@@ -1,6 +1,7 @@
 package com.sdau.demos.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
@@ -8,9 +9,13 @@ import com.sdau.demos.mapper.VolunteerMapper;
 import com.sdau.demos.pojo.PageBean;
 import com.sdau.demos.pojo.Volunteer;
 import com.sdau.demos.service.VolunteerService;
+import com.sdau.demos.vo.VolunteerPageQueryVO;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -76,7 +81,7 @@ public class VolunteerServiceImpl extends ServiceImpl<VolunteerMapper, Volunteer
                     )
             );
         }
-        //帅选其他条件
+        //筛选其他条件
         wrapper.like(schoolName != null,
                         Volunteer::getSchoolName,
                         schoolName)
@@ -85,16 +90,31 @@ public class VolunteerServiceImpl extends ServiceImpl<VolunteerMapper, Volunteer
                 .eq(Volunteer::getYear, "2022")
                 .between(rank != -1,
                         Volunteer::getAdmissionRank,
-                        rank-2000,rank+2000);
+                        rank-2000,rank+2000);//位次相差+-2000
 
 
         PageHelper.startPage(pageNum, pageSize);
-
         List<Volunteer> list = volunteerMapper.selectList(wrapper);
-
         Page<Volunteer> myPage = (Page<Volunteer>) list;
 
-        PageBean pageBean = new PageBean(myPage.getTotal(), myPage.getResult());
+        //需要提交的VolunteerPageQueryVO数组
+        List<VolunteerPageQueryVO> voList= new ArrayList<>();
+        //查询到的Volunteer数组
+        List<Volunteer> oldList = myPage.getResult();
+        //每页的新大小，防止最后一页大小改变
+        int newSize = myPage.getResult().size();
+
+        //根据Volunteer数组生成VolunteerPageQueryVO数组
+        for (int i = 0 ;i<newSize;++i)
+        {
+            VolunteerPageQueryVO vo = new VolunteerPageQueryVO();
+            BeanUtils.copyProperties(oldList.get(i),vo);
+            voList.add(vo);
+
+        }
+
+
+        PageBean pageBean = new PageBean(myPage.getTotal(), voList);
 
 
 

@@ -5,9 +5,11 @@ import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.sdau.demos.common.R;
 import com.sdau.demos.mapper.VolunteerMapper;
+
 import com.sdau.demos.pojo.Volunteer;
 import com.sdau.demos.service.VolunteerService;
 import com.sdau.demos.pojo.PageBean;
+import com.sdau.demos.vo.VolunteerPageQueryVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -24,12 +26,44 @@ public class VolunteerController {
     private VolunteerService volunteerService;
 
     @GetMapping("/volunteer/list")
-    public  R<List<Volunteer>> listByRank(Integer mark,
-                                 String schoolName, String majorName, @RequestParam(required = false) List<String> subjects,
-                                 Integer pageNum, Integer pageSize) {
+    public  R<List<VolunteerPageQueryVO>> listByRank(Integer mark,
+                                                     String schoolName, String majorName, @RequestParam(required = false) List<String> subjects,
+                                                     Integer pageNum, Integer pageSize) {
 
-        PageBean pageBean =   volunteerService.listByRank(mark,schoolName,majorName,subjects,pageNum,pageSize);
+        PageBean<VolunteerPageQueryVO> pageBean =   volunteerService.listByRank(mark,schoolName,majorName,subjects,pageNum,pageSize);
 
-        return R.success(pageBean.getRecords(), pageBean.getTotal(),volunteerService.getAvgRank(mark));
+        List<VolunteerPageQueryVO> records = pageBean.getRecords();
+        Long total= pageBean.getTotal();
+//不同的前百分比
+        final Double VOLUNTEER_UP = 0.2;//冲 0.2
+        final Double VOLUNTEER_MIDDLE = 0.7;//稳 0.5+0.2
+        final Double VOLUNTEER_DOWN = 1.0;//保 0.5+0.2+0.3
+
+
+//计算冲稳保
+        for(int i = 0 ; i< pageBean.getRecords().size();++i)
+        {
+            int index = (pageNum-1 )* pageSize+i;
+
+            Double level = index*1.0 / total;
+
+            /**
+             * 1 冲
+             * 2 稳
+             * 3 保
+             */
+            if (level  <= VOLUNTEER_UP)
+                records.get(i).setMarkLevel(3);
+           else if (level  <= VOLUNTEER_MIDDLE)
+                records.get(i).setMarkLevel(2);
+           else if (level  <= VOLUNTEER_DOWN)
+                records.get(i).setMarkLevel(1);
+
+
+        }
+
+
+
+        return R.success(records, total,volunteerService.getAvgRank(mark));
     }
 }
