@@ -18,6 +18,10 @@ public class VolunteerPageQueryVO {
     private String schoolName;
     private String year;
     private String admissionRank;
+    private Integer MajorId;
+    private Integer SchoolId;
+
+
     /**
      * 3 冲
      * 2 稳
