@@ -11,8 +11,7 @@ import java.util.List;
 import java.util.Map;
 
 public interface VolunteerService extends IService<Volunteer>{
-
-   Integer getAvgRank(Integer mark);
-   PageBean listByRank(Integer mark, String schoolName, String majorName, List<String> subjects, int pageNum, int pageSize);
+   public Integer getAvgRank(Integer mark);
+   public PageBean listByRank(Integer mark, String schoolName, String majorName, List<String> subjects, int pageNum, int pageSize);
    Map<String, String> storeVolunteerTable(List<UserVolunteer> volunteerList);
 }

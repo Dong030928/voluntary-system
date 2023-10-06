@@ -1,24 +1,24 @@
 package com.sdau.demos.service.impl;
 
-import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
-import com.sdau.demos.common.Result;
 import com.sdau.demos.mapper.UserVolunteerMapper;
+import com.sdau.demos.mapper.MajorMapper;
+import com.sdau.demos.mapper.SchoolMapper;
 import com.sdau.demos.mapper.VolunteerMapper;
+import com.sdau.demos.pojo.Major;
 import com.sdau.demos.pojo.PageBean;
 import com.sdau.demos.pojo.User;
 import com.sdau.demos.pojo.UserVolunteer;
+import com.sdau.demos.pojo.School;
 import com.sdau.demos.pojo.Volunteer;
 import com.sdau.demos.service.VolunteerService;
 import com.sdau.demos.service.impl.utils.UserDetailsImpl;
 import com.sdau.demos.vo.VolunteerPageQueryVO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Bean;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -36,6 +36,14 @@ public class VolunteerServiceImpl extends ServiceImpl<VolunteerMapper, Volunteer
 
     @Autowired
     private UserVolunteerMapper userVolunteerMapper;
+
+    @Autowired
+    MajorMapper majorMapper;
+
+    @Autowired
+    SchoolMapper schoolMapper;
+
+
 
     public Integer getAvgRank(Integer mark) {
 
@@ -121,8 +129,22 @@ public class VolunteerServiceImpl extends ServiceImpl<VolunteerMapper, Volunteer
         {
             VolunteerPageQueryVO vo = new VolunteerPageQueryVO();
             BeanUtils.copyProperties(oldList.get(i),vo);
-            voList.add(vo);
+            //增加schoolId
+            LambdaQueryWrapper<School> schoolQueryWrapper = new LambdaQueryWrapper<>();
+            schoolQueryWrapper.eq(School::getSchoolName,vo.getSchoolName()).eq(School::getArgement,"普通本科");
+            School school = schoolMapper.selectOne(schoolQueryWrapper);
+            if (school!=null)
+            vo.setSchoolId(school.getId());
 
+            //增加MajorId
+            LambdaQueryWrapper<Major> majorQueryWrapper = new LambdaQueryWrapper<>();
+            majorQueryWrapper.eq(Major::getMajorName,vo.getMajorName()).eq(Major::getArgement,"普通本科");
+            Major major = majorMapper.selectOne(majorQueryWrapper);
+            if (major!=null)
+            vo.setMajorId(major.getId());
+
+
+            voList.add(vo);
         }
 
 
