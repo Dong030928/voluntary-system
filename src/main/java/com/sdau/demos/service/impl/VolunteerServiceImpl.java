@@ -1,22 +1,32 @@
 package com.sdau.demos.service.impl;
 
+import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
+import com.sdau.demos.common.Result;
+import com.sdau.demos.mapper.UserVolunteerMapper;
 import com.sdau.demos.mapper.VolunteerMapper;
 import com.sdau.demos.pojo.PageBean;
+import com.sdau.demos.pojo.User;
+import com.sdau.demos.pojo.UserVolunteer;
 import com.sdau.demos.pojo.Volunteer;
 import com.sdau.demos.service.VolunteerService;
+import com.sdau.demos.service.impl.utils.UserDetailsImpl;
 import com.sdau.demos.vo.VolunteerPageQueryVO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class VolunteerServiceImpl extends ServiceImpl<VolunteerMapper, Volunteer> implements VolunteerService {
@@ -24,6 +34,8 @@ public class VolunteerServiceImpl extends ServiceImpl<VolunteerMapper, Volunteer
     @Autowired
     VolunteerMapper volunteerMapper;
 
+    @Autowired
+    private UserVolunteerMapper userVolunteerMapper;
 
     public Integer getAvgRank(Integer mark) {
 
@@ -119,5 +131,28 @@ public class VolunteerServiceImpl extends ServiceImpl<VolunteerMapper, Volunteer
 
 
         return pageBean;
+    }
+
+    @Override
+    public Map<String, String> storeVolunteerTable(List<UserVolunteer> volunteerList) {
+        UsernamePasswordAuthenticationToken authenticationToken =
+                (UsernamePasswordAuthenticationToken) SecurityContextHolder.getContext().getAuthentication();
+        UserDetailsImpl loginUser = (UserDetailsImpl) authenticationToken.getPrincipal();
+        User user = loginUser.getUser();
+
+        Integer userId = user.getId();
+
+        for (UserVolunteer dto: volunteerList) {
+            UserVolunteer userVolunteer = new UserVolunteer();
+            BeanUtils.copyProperties(dto, userVolunteer);
+            userVolunteer.setUserId(userId);
+
+            userVolunteerMapper.insert(userVolunteer);
+        }
+
+        Map<String, String> resp = new HashMap<>();
+        resp.put("result", "导入我的志愿表成功！");
+
+        return resp;
     }
 }

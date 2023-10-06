@@ -1,12 +1,9 @@
 package com.sdau.demos.controller;
 
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.github.pagehelper.Page;
-import com.github.pagehelper.PageHelper;
 import com.sdau.demos.common.R;
-import com.sdau.demos.mapper.VolunteerMapper;
+import com.sdau.demos.common.Result;
 
-import com.sdau.demos.pojo.Volunteer;
+import com.sdau.demos.pojo.UserVolunteer;
 import com.sdau.demos.service.VolunteerService;
 import com.sdau.demos.pojo.PageBean;
 import com.sdau.demos.vo.VolunteerPageQueryVO;
@@ -27,22 +24,23 @@ public class VolunteerController {
 
     @GetMapping("/volunteer/list")
     public  R<List<VolunteerPageQueryVO>> listByRank(Integer mark,
-                                                     String schoolName, String majorName, @RequestParam(required = false) List<String> subjects,
+                                                     String schoolName,
+                                                     String majorName,
+                                                     @RequestParam(required = false) List<String> subjects,
                                                      Integer pageNum, Integer pageSize) {
 
         PageBean<VolunteerPageQueryVO> pageBean =   volunteerService.listByRank(mark,schoolName,majorName,subjects,pageNum,pageSize);
 
         List<VolunteerPageQueryVO> records = pageBean.getRecords();
         Long total= pageBean.getTotal();
-//不同的前百分比
+
+        //不同的前百分比
         final Double VOLUNTEER_UP = 0.2;//冲 0.2
         final Double VOLUNTEER_MIDDLE = 0.7;//稳 0.5+0.2
         final Double VOLUNTEER_DOWN = 1.0;//保 0.5+0.2+0.3
 
-
-//计算冲稳保
-        for(int i = 0 ; i< pageBean.getRecords().size();++i)
-        {
+        //计算冲稳保
+        for(int i = 0 ; i< pageBean.getRecords().size();++i) {
             int index = (pageNum-1 )* pageSize+i;
 
             Double level = index*1.0 / total;
@@ -61,9 +59,12 @@ public class VolunteerController {
 
 
         }
-
-
-
         return R.success(records, total,volunteerService.getAvgRank(mark));
+    }
+
+    @PostMapping("/volunteer/store")
+    public Result storeVolunteerTable(@RequestBody List<UserVolunteer> userVolunteerList) {
+        System.out.println(userVolunteerList);
+        return Result.success(volunteerService.storeVolunteerTable(userVolunteerList));
     }
 }

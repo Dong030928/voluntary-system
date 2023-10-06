@@ -3,7 +3,7 @@ server:
 
 spring:
   profiles:
-    active: prod
+    active: dev-dxz
   datasource:
     type: com.alibaba.druid.pool.DruidDataSource
     driver-class-name: ${ruanshe.datasource.driver-class-name}
