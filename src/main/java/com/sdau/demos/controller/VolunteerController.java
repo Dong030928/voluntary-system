@@ -62,6 +62,20 @@ public class VolunteerController {
         return R.success(records, total,volunteerService.getAvgRank(mark));
     }
 
+    /**
+     * 获取我的志愿表
+     * @return
+     */
+    @GetMapping("/volunteer/get/list")
+    public Result getUserVolunteerList(@RequestParam Integer page) {
+        return Result.success(volunteerService.getUserVolunteerList(page));
+    }
+
+    /**
+     * 将我的志愿表存储到数据库
+     * @param userVolunteerList
+     * @return
+     */
     @PostMapping("/volunteer/store")
     public Result storeVolunteerTable(@RequestBody List<UserVolunteer> userVolunteerList) {
         System.out.println(userVolunteerList);

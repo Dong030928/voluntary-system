@@ -1,6 +1,8 @@
 package com.sdau.demos.service.impl;
 
+import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
@@ -23,10 +25,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @Service
 public class VolunteerServiceImpl extends ServiceImpl<VolunteerMapper, Volunteer> implements VolunteerService {
@@ -101,6 +100,7 @@ public class VolunteerServiceImpl extends ServiceImpl<VolunteerMapper, Volunteer
                     )
             );
         }
+
         //筛选其他条件
         wrapper.like(schoolName != null,
                         Volunteer::getSchoolName,
@@ -125,34 +125,66 @@ public class VolunteerServiceImpl extends ServiceImpl<VolunteerMapper, Volunteer
         int newSize = myPage.getResult().size();
 
         //根据Volunteer数组生成VolunteerPageQueryVO数组
-        for (int i = 0 ;i<newSize;++i)
-        {
+        for (int i = 0; i < newSize; i ++ ) {
             VolunteerPageQueryVO vo = new VolunteerPageQueryVO();
             BeanUtils.copyProperties(oldList.get(i),vo);
+
             //增加schoolId
             LambdaQueryWrapper<School> schoolQueryWrapper = new LambdaQueryWrapper<>();
             schoolQueryWrapper.eq(School::getSchoolName,vo.getSchoolName()).eq(School::getArgement,"普通本科");
             School school = schoolMapper.selectOne(schoolQueryWrapper);
             if (school!=null)
-            vo.setSchoolId(school.getId());
+                vo.setSchoolId(school.getId());
 
             //增加MajorId
             LambdaQueryWrapper<Major> majorQueryWrapper = new LambdaQueryWrapper<>();
             majorQueryWrapper.eq(Major::getMajorName,vo.getMajorName()).eq(Major::getArgement,"普通本科");
             Major major = majorMapper.selectOne(majorQueryWrapper);
             if (major!=null)
-            vo.setMajorId(major.getId());
-
+                vo.setMajorId(major.getId());
 
             voList.add(vo);
         }
 
-
         PageBean pageBean = new PageBean(myPage.getTotal(), voList);
 
-
-
         return pageBean;
+    }
+
+    @Override
+    public JSONObject getUserVolunteerList(Integer page) {
+        UsernamePasswordAuthenticationToken authenticationToken =
+                (UsernamePasswordAuthenticationToken) SecurityContextHolder.getContext().getAuthentication();
+        UserDetailsImpl loginUser = (UserDetailsImpl) authenticationToken.getPrincipal();
+        User user = loginUser.getUser();
+        Integer userId = user.getId();
+
+        PageHelper.startPage(page, 10);
+
+        QueryWrapper<UserVolunteer> queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("user_id", userId).orderByAsc("admission_rank");
+        List<UserVolunteer> userVolunteerList = userVolunteerMapper.selectList(queryWrapper);
+
+        JSONObject resp = new JSONObject();
+        List<JSONObject> lists = new LinkedList<>();
+
+        for (UserVolunteer userVolunteer: userVolunteerList) {
+            JSONObject item = new JSONObject();
+
+            item.put("markLevel", userVolunteer.getMarkLevel());
+            item.put("schoolName", userVolunteer.getSchoolName());
+            item.put("majorName", userVolunteer.getMajorName());
+            item.put("volunteerBatch", userVolunteer.getVolunteerBatch());
+            item.put("admissionRank", userVolunteer.getAdmissionRank());
+            item.put("volunteerSubject", userVolunteer.getVolunteerSubject());
+
+            lists.add(item);
+        }
+
+        resp.put("result", "获取列表成功！");
+        resp.put("list", lists);
+
+        return resp;
     }
 
     @Override
@@ -163,6 +195,10 @@ public class VolunteerServiceImpl extends ServiceImpl<VolunteerMapper, Volunteer
         User user = loginUser.getUser();
 
         Integer userId = user.getId();
+
+        QueryWrapper<UserVolunteer> queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("user_id", userId);
+        userVolunteerMapper.delete(queryWrapper);
 
         for (UserVolunteer dto: volunteerList) {
             UserVolunteer userVolunteer = new UserVolunteer();
