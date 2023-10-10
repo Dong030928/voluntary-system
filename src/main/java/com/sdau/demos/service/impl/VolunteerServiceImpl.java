@@ -75,6 +75,11 @@ public class VolunteerServiceImpl extends ServiceImpl<VolunteerMapper, Volunteer
         return rank;
     }
 
+
+
+
+
+
     @Override
     public PageBean listByRank(Integer mark, String schoolName, String majorName, List<String> subjects, int pageNum, int pageSize) {
 
@@ -113,19 +118,47 @@ public class VolunteerServiceImpl extends ServiceImpl<VolunteerMapper, Volunteer
                         rank-2000,rank+2000);//位次相差+-2000
 
 
+
+
+        return pageList(pageNum, pageSize, wrapper);
+
+
+    }
+
+
+
+    PageBean pageList(Integer pageNum, Integer pageSize,LambdaQueryWrapper<Volunteer> wrapper) {
+        //需要提交的VolunteerPageQueryVO数组
+        List<VolunteerPageQueryVO> voList= new ArrayList<>();
+        //查询到的Volunteer数组
+        List<Volunteer> oldList;
+        //每页的新大小，防止最后一页大小改变
+        int newSize;long total;
+        //是否分页
+        if (pageNum == null || pageSize == null||pageNum==0||pageSize==0)
+        {
+            oldList = volunteerMapper.selectList(wrapper);
+            newSize = oldList.size();
+            total = (long) oldList.size();
+        }
+else {
+
+
+
+
         PageHelper.startPage(pageNum, pageSize);
         List<Volunteer> list = volunteerMapper.selectList(wrapper);
         Page<Volunteer> myPage = (Page<Volunteer>) list;
 
-        //需要提交的VolunteerPageQueryVO数组
-        List<VolunteerPageQueryVO> voList= new ArrayList<>();
-        //查询到的Volunteer数组
-        List<Volunteer> oldList = myPage.getResult();
-        //每页的新大小，防止最后一页大小改变
-        int newSize = myPage.getResult().size();
 
+        //查询到的Volunteer数组
+        oldList = myPage.getResult();
+        //每页的新大小，防止最后一页大小改变
+         newSize = myPage.getResult().size();
+         total = myPage.getTotal();
+    }
         //根据Volunteer数组生成VolunteerPageQueryVO数组
-        for (int i = 0; i < newSize; i ++ ) {
+        for (int i = 0; i < newSize; i++ ) {
             VolunteerPageQueryVO vo = new VolunteerPageQueryVO();
             BeanUtils.copyProperties(oldList.get(i),vo);
 
@@ -146,10 +179,11 @@ public class VolunteerServiceImpl extends ServiceImpl<VolunteerMapper, Volunteer
             voList.add(vo);
         }
 
-        PageBean pageBean = new PageBean(myPage.getTotal(), voList);
+    return  new PageBean(total, voList);
 
-        return pageBean;
-    }
+
+    };
+
 
     @Override
     public JSONObject getUserVolunteerList(Integer page) {
@@ -226,4 +260,6 @@ public class VolunteerServiceImpl extends ServiceImpl<VolunteerMapper, Volunteer
 
         return map;
     }
+
+
 }

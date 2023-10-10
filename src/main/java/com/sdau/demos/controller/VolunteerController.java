@@ -22,13 +22,17 @@ public class VolunteerController {
     @Autowired
     private VolunteerService volunteerService;
 
+
     @GetMapping("/volunteer/list")
     public  R<List<VolunteerPageQueryVO>> listByRank(Integer mark,
                                                      String schoolName,
                                                      String majorName,
                                                      @RequestParam(required = false) List<String> subjects,
                                                      Integer pageNum, Integer pageSize) {
-
+if (pageNum == null || pageSize == null){
+    pageNum = 0;
+    pageSize = 0;
+}
         PageBean<VolunteerPageQueryVO> pageBean =   volunteerService.listByRank(mark,schoolName,majorName,subjects,pageNum,pageSize);
 
         List<VolunteerPageQueryVO> records = pageBean.getRecords();
@@ -41,7 +45,13 @@ public class VolunteerController {
 
         //计算冲稳保
         for(int i = 0 ; i< pageBean.getRecords().size();++i) {
-            int index = (pageNum-1 )* pageSize+i;
+            int index;
+            if(pageNum==null||pageNum==0||pageSize==null||pageSize==0)
+            {
+                index = i;
+            }
+                else
+            index = (pageNum-1 )* pageSize+i;
 
             Double level = index*1.0 / total;
 
