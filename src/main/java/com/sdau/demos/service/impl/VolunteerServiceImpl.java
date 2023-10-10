@@ -171,6 +171,7 @@ public class VolunteerServiceImpl extends ServiceImpl<VolunteerMapper, Volunteer
         for (UserVolunteer userVolunteer: userVolunteerList) {
             JSONObject item = new JSONObject();
 
+            item.put("id", userVolunteer.getId());
             item.put("markLevel", userVolunteer.getMarkLevel());
             item.put("schoolName", userVolunteer.getSchoolName());
             item.put("majorName", userVolunteer.getMajorName());
