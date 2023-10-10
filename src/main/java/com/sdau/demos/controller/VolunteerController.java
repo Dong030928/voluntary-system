@@ -81,4 +81,9 @@ public class VolunteerController {
         System.out.println(userVolunteerList);
         return Result.success(volunteerService.storeVolunteerTable(userVolunteerList));
     }
+
+    @PostMapping("/volunteer/delete")
+    public Result deleteUserVolunteerById(@RequestParam Integer id) {
+        return Result.success(volunteerService.deleteUserVolunteerById(id));
+    }
 }

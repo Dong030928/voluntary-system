@@ -214,4 +214,14 @@ public class VolunteerServiceImpl extends ServiceImpl<VolunteerMapper, Volunteer
 
         return resp;
     }
+
+    @Override
+    public Map<String, String> deleteUserVolunteerById(Integer id) {
+        Map<String, String> map = new HashMap<>();
+
+        userVolunteerMapper.deleteById(id);
+        map.put("result", "删除成功！");
+
+        return map;
+    }
 }
