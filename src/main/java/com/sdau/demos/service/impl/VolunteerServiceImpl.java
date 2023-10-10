@@ -81,7 +81,7 @@ public class VolunteerServiceImpl extends ServiceImpl<VolunteerMapper, Volunteer
 
 
     @Override
-    public PageBean listByRank(Integer mark, String schoolName, String majorName, List<String> subjects, int pageNum, int pageSize) {
+    public PageBean listByRank(Integer mark, String schoolName, String majorName, List<String> subjects, Integer pageNum, Integer pageSize) {
 
         Integer rank =null;
         if (mark!=null)

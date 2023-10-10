@@ -14,7 +14,7 @@ import java.util.Map;
 
 public interface VolunteerService extends IService<Volunteer>{
    public Integer getAvgRank(Integer mark);
-   public PageBean listByRank(Integer mark, String schoolName, String majorName, List<String> subjects, int pageNum, int pageSize);
+   public PageBean listByRank(Integer mark, String schoolName, String majorName, List<String> subjects, Integer pageNum, Integer pageSize);
    JSONObject getUserVolunteerList(Integer page);
    Map<String, String> storeVolunteerTable(List<UserVolunteer> volunteerList);
    Map<String, String> deleteUserVolunteerById(Integer id);
