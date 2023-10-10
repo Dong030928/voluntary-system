@@ -164,6 +164,7 @@ public class VolunteerServiceImpl extends ServiceImpl<VolunteerMapper, Volunteer
         QueryWrapper<UserVolunteer> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("user_id", userId).orderByAsc("admission_rank");
         List<UserVolunteer> userVolunteerList = userVolunteerMapper.selectList(queryWrapper);
+        Page<UserVolunteer> myPage = (Page<UserVolunteer>) userVolunteerList;
 
         JSONObject resp = new JSONObject();
         List<JSONObject> lists = new LinkedList<>();
@@ -184,6 +185,7 @@ public class VolunteerServiceImpl extends ServiceImpl<VolunteerMapper, Volunteer
 
         resp.put("result", "获取列表成功！");
         resp.put("list", lists);
+        resp.put("total_records", myPage.getTotal());
 
         return resp;
     }

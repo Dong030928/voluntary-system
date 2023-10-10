@@ -78,7 +78,6 @@ public class VolunteerController {
      */
     @PostMapping("/volunteer/store")
     public Result storeVolunteerTable(@RequestBody List<UserVolunteer> userVolunteerList) {
-        System.out.println(userVolunteerList);
         return Result.success(volunteerService.storeVolunteerTable(userVolunteerList));
     }
 
