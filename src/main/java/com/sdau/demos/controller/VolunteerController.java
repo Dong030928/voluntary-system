@@ -30,6 +30,7 @@ public class VolunteerController {
                                                      @RequestParam(required = false) List<String> subjects,
                                                      Integer pageNum, Integer pageSize) {
 
+
         PageBean<VolunteerPageQueryVO> pageBean =   volunteerService.listByRank(mark,schoolName,majorName,subjects,pageNum,pageSize);
 
         List<VolunteerPageQueryVO> records = pageBean.getRecords();
